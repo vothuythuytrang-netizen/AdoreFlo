@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tiệm Hoa Noel – Giá vốn, bán hàng, nội dung</title>
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--tx:#17231d;--mu:#64756c;--bd:#d6e0da;--pr:#12503a;--pr-t:#fff;--ac:#b3202f;--sub:#e7efea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--sf:#18231d;--tx:#e8f0ea;--mu:#93a79b;--bd:#2c3d34;--pr:#4fb98a;--pr-t:#0b1410;--ac:#ff7f8b;--sub:#213129;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--sf:#18231d;--tx:#e8f0ea;--mu:#93a79b;--bd:#2c3d34;--pr:#4fb98a;--pr-t:#0b1410;--ac:#ff7f8b;--sub:#213129;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:10}
+header{background:var(--pr);color:var(--pr-t);padding:18px 16px 0}
+header h1{margin:0;font:700 24px/1.2 Georgia,"Times New Roman",serif}
+header p{margin:2px 0 12px;opacity:.85;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px)}
+nav button{flex:none;border:0;background:transparent;color:inherit;opacity:.75;padding:10px 14px;font:600 14px inherit;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{opacity:1;border-color:var(--pr-t)}
+main{max-width:980px;margin:0 auto;padding:16px}
+h2{font:700 20px Georgia,serif;margin:4px 0 12px}
+h3{margin:0 0 8px;font-size:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:1 1 130px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+textarea{min-height:200px;line-height:1.45}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}
+button.b{background:var(--pr);color:var(--pr-t);border:0;border-radius:6px;padding:9px 14px;font:600 14px inherit;cursor:pointer;flex:0 0 auto}
+button.g{background:var(--sub);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit;flex:0 0 auto}
+button.x{background:none;border:0;color:var(--ac);cursor:pointer;font-size:16px;flex:0 0 auto}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:6px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{font-size:12px;color:var(--mu);font-weight:600}
+td input{padding:5px 7px}
+.mu{color:var(--mu);font-size:13px;margin:6px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 22px Georgia,serif}
+.price{background:var(--sub);border-radius:8px;padding:10px;margin-top:10px}
+.price b{color:var(--ac);font-size:20px}
+.ing{display:grid;grid-template-columns:2fr 1fr auto;gap:6px;margin-bottom:6px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+@media print{header,nav{display:none}}
+</style></head><body>
+<header><h1>🎄 Tiệm Hoa Noel</h1><p>Giá vốn · Giá bán · Doanh thu · Bài đăng · Trả lời khách — dữ liệu lưu ngay trên trình duyệt này</p>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const K='noel_shop_v1',$=id=>document.getElementById(id);
+const f=n=>Math.round(n||0).toLocaleString('vi-VN')+'đ';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PL=['Facebook','Instagram','Threads','TikTok','Zalo','Tại tiệm'];
+const today=()=>new Date().toISOString().slice(0,10);
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S={cfg:{shop:'Tiệm Hoa Noel',phone:'09xx xxx xxx',addr:'Thị xã Tây Ninh'},tab:'mats',nid:20,
+mats:[{id:1,name:'Hoa hồng đỏ',unit:'cành',stock:200,cost:6000},{id:2,name:'Hoa baby',unit:'bó',stock:20,cost:25000},{id:3,name:'Cành thông tươi',unit:'cành',stock:100,cost:8000},{id:4,name:'Giấy gói + ruy băng',unit:'bộ',stock:50,cost:7000},{id:5,name:'Cây thông Noel 1m2',unit:'cây',stock:10,cost:180000}],
+prods:[{id:1,name:'Bó hoa hồng Noel',items:[{m:1,q:10},{m:2,q:1},{m:3,q:3},{m:4,q:1}],labor:30000,over:8,waste:8,margin:40,market:250000,round:5000,sell:0},{id:2,name:'Cây thông Noel 1m2 trang trí',items:[{m:5,q:1},{m:4,q:1}],labor:40000,over:10,waste:2,margin:30,market:350000,round:5000,sell:0}],
+sales:[],traffic:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const M=id=>S.mats.find(m=>m.id==id);
+function calc(p){let mat=0;p.items.forEach(i=>{const m=M(i.m);if(m)mat+=m.cost*i.q});
+const w=mat*p.waste/100,o=mat*p.over/100,cost=mat+w+o+ +p.labor,mg=Math.min(p.margin,90)/100;
+const r=+p.round||1000,pr=Math.ceil(cost/(1-mg)/r)*r;return{mat,w,o,cost,pr,profit:pr-cost}}
+const sellP=p=>p.sell>0?+p.sell:calc(p).pr;
+const pOpts=sel=>S.prods.map(p=>`<option value="${p.id}"${p.id==sel?' selected':''}>${esc(p.name)}</option>`).join('');
+const TABS={mats:'Nhập hàng',prods:'Giá thành',sales:'Bán hàng & báo cáo',post:'Viết bài',reply:'Trả lời khách'};
+function render(){$('nav').innerHTML=Object.keys(TABS).map(k=>`<button class="${k==S.tab?'on':''}" onclick="S.tab='${k}';render()">${TABS[k]}</button>`).join('');
+$('app').innerHTML=T[S.tab]();save()}
+const T={};
+/* ---- Nhập hàng ---- */
+T.mats=()=>`<h2>Nhập hàng theo từng đợt</h2><div class="card"><div class="row">
+<div><label>Nguyên liệu</label><input id="mn" list="ml" placeholder="VD: Hoa hồng đỏ"><datalist id="ml">${S.mats.map(m=>`<option value="${esc(m.name)}">`).join('')}</datalist></div>
+<div><label>Đơn vị</label><input id="mu" placeholder="cành, bó, cây…"></div>
+<div><label>Số lượng nhập</label><input id="mq" type="number" min="0"></div>
+<div><label>Giá nhập / đơn vị (đ)</label><input id="mp" type="number" min="0"></div>
+<button class="b" onclick="addBatch()">Nhập đợt này</button></div>
+<p class="mu">Mỗi đợt nhập giá khác nhau → giá vốn tự tính bình quân theo số lượng tồn. Bạn vẫn sửa tay được trong bảng. Số liệu mẫu chỉ để minh họa, hãy thay bằng giá thật.</p></div>
+<div class="card scroll"><table><tr><th>Nguyên liệu<th>ĐV<th>Tồn kho<th>Giá vốn / ĐV<th></tr>${S.mats.map(m=>`<tr><td>${esc(m.name)}<td>${esc(m.unit)}<td><input type="number" value="${m.stock}" onchange="setM(${m.id},'stock',this.value)"><td><input type="number" value="${Math.round(m.cost)}" onchange="setM(${m.id},'cost',this.value)"><td><button class="x" onclick="delM(${m.id})" aria-label="Xóa">✕</button>`).join('')||'<tr><td colspan="5">Chưa có nguyên liệu. Nhập đợt hàng đầu tiên ở trên.'}</table></div>`;
+function addBatch(){const n=$('mn').value.trim(),q=+$('mq').value,p=+$('mp').value;if(!n||!(q>0)||!(p>=0))return alert('Điền tên, số lượng và giá nhập.');
+let m=S.mats.find(x=>x.name.toLowerCase()==n.toLowerCase());
+if(m){const t=m.stock+q;m.cost=m.stock>0?(m.stock*m.cost+q*p)/t:p;m.stock=t;if($('mu').value.trim())m.unit=$('mu').value.trim()}
+else S.mats.push({id:S.nid++,name:n,unit:$('mu').value.trim()||'cái',stock:q,cost:p});render()}
+function setM(id,k,v){M(id)[k]=+v||0;render()}
+function delM(id){if(S.prods.some(p=>p.items.some(i=>i.m==id)))return alert('Nguyên liệu đang dùng trong công thức sản phẩm. Gỡ khỏi công thức trước.');S.mats=S.mats.filter(m=>m.id!=id);render()}
+/* ---- Giá thành ---- */
+T.prods=()=>`<h2>Công thức & giá bán đề xuất</h2><div class="card"><div class="row"><input id="pn" placeholder="Tên sản phẩm mới, VD: Lẵng hoa Giáng sinh"><button class="b" onclick="addP()">Thêm sản phẩm</button></div></div>`+S.prods.map(p=>{const c=calc(p),mk=+p.market;
+let cmp='';if(mk>0){const d=(sellP(p)-mk)/mk*100;cmp=`<p class="mu">So với giá thị trường tham khảo (${f(mk)}): ${d>5?`giá bạn cao hơn ${d.toFixed(0)}% → cần phụ kiện/thiệp/mẫu đẹp để giữ giá, hoặc giảm biên lãi.`:d<-5?`giá bạn thấp hơn ${(-d).toFixed(0)}% → còn dư địa tăng giá, nhất là gần 24/12.`:'sát giá thị trường.'}</p>`}
+return`<div class="card"><div class="row"><h3 style="flex:1">${esc(p.name)}</h3><button class="x" onclick="delP(${p.id})" aria-label="Xóa sản phẩm">✕</button></div>
+${p.items.map((i,x)=>`<div class="ing"><select onchange="setI(${p.id},${x},'m',this.value)">${S.mats.map(m=>`<option value="${m.id}"${m.id==i.m?' selected':''}>${esc(m.name)} (${f(m.cost)}/${esc(m.unit)})</option>`).join('')}</select><input type="number" step="0.1" value="${i.q}" onchange="setI(${p.id},${x},'q',this.value)"><button class="x" onclick="delI(${p.id},${x})" aria-label="Bỏ">✕</button></div>`).join('')}
+<button class="g" onclick="addI(${p.id})">+ Thêm nguyên liệu</button>
+<div class="grid4"><div><label>Tiền công (đ)</label><input type="number" value="${p.labor}" onchange="setP(${p.id},'labor',this.value)"></div>
+<div><label>Hao hụt hoa/thông (%)</label><input type="number" value="${p.waste}" onchange="setP(${p.id},'waste',this.value)"></div>
+<div><label>Khấu hao, bao bì, điện (%)</label><input type="number" value="${p.over}" onchange="setP(${p.id},'over',this.value)"></div>
+<div><label>Lãi mong muốn (% giá bán)</label><input type="number" value="${p.margin}" onchange="setP(${p.id},'margin',this.value)"></div>
+<div><label>Làm tròn lên</label><select onchange="setP(${p.id},'round',this.value)">${[1000,5000,10000].map(r=>`<option value="${r}"${r==p.round?' selected':''}>${f(r)}</option>`).join('')}</select></div>
+<div><label>Giá thị trường TX Tây Ninh (tự khảo sát)</label><input type="number" value="${p.market||''}" onchange="setP(${p.id},'market',this.value)"></div>
+<div><label>Giá chốt bán (0 = dùng đề xuất)</label><input type="number" value="${p.sell||0}" onchange="setP(${p.id},'sell',this.value)"></div></div>
+<div class="price">Nguyên liệu ${f(c.mat)} + hao hụt ${f(c.w)} + khấu hao/bao bì ${f(c.o)} + công ${f(+p.labor)} = <b style="color:inherit">giá vốn ${f(c.cost)}</b><br>Giá bán đề xuất: <b>${f(c.pr)}</b> · lãi ${f(c.profit)} (${(c.profit/c.pr*100||0).toFixed(0)}%)${p.sell>0?` · giá chốt ${f(+p.sell)}`:''}</div>${cmp}</div>`}).join('');
+function addP(){const n=$('pn').value.trim();if(!n)return;S.prods.push({id:S.nid++,name:n,items:[],labor:20000,over:8,waste:5,margin:40,market:0,round:5000,sell:0});render()}
+function delP(id){S.prods=S.prods.filter(p=>p.id!=id);render()}
+const P=id=>S.prods.find(p=>p.id==id);
+function setP(id,k,v){P(id)[k]=+v||0;render()}
+function addI(id){if(!S.mats.length)return alert('Nhập nguyên liệu trước.');P(id).items.push({m:S.mats[0].id,q:1});render()}
+function setI(id,x,k,v){P(id).items[x][k]=+v||0;render()}
+function delI(id,x){P(id).items.splice(x,1);render()}
+/* ---- Bán hàng ---- */
+T.sales=()=>{const t=S.sales.reduce((a,s)=>(a.r+=s.rev,a.c+=s.cost,a),{r:0,c:0});
+const rows=PL.map(ch=>{const ss=S.sales.filter(s=>s.ch==ch),tt=S.traffic.filter(x=>x.ch==ch),v=tt.reduce((a,x)=>a+x.v,0),m=tt.reduce((a,x)=>a+x.m,0),r=ss.reduce((a,s)=>a+s.rev,0);return`<tr><td>${ch}<td>${v}<td>${m}<td>${ss.length}<td>${f(r)}<td>${m?(ss.length/m*100).toFixed(0)+'%':'–'}`}).join('');
+return`<h2>Bán hàng & báo cáo</h2><div class="kpi"><div>Doanh thu<b>${f(t.r)}</b></div><div>Lãi gộp<b>${f(t.r-t.c)}</b></div><div>Số đơn<b>${S.sales.length}</b></div><div>Giá trị đơn TB<b>${f(S.sales.length?t.r/S.sales.length:0)}</b></div></div>
+<div class="card"><h3>Ghi đơn hàng (tự trừ tồn kho nguyên liệu)</h3><div class="row"><div><label>Ngày</label><input id="sd" type="date" value="${today()}"></div><div><label>Sản phẩm</label><select id="sp">${pOpts()}</select></div><div><label>Số lượng</label><input id="sq" type="number" value="1" min="1"></div><div><label>Giá bán / sp (trống = giá chốt)</label><input id="sc" type="number"></div><div><label>Kênh</label><select id="sh">${PL.map(c=>`<option>${c}</option>`).join('')}</select></div><button class="b" onclick="addSale()">Ghi đơn</button></div></div>
+<div class="card"><h3>Ghi lượt xem & tin nhắn (lấy từ phần thống kê của từng mạng xã hội)</h3><div class="row"><div><label>Kênh</label><select id="tc">${PL.slice(0,5).map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Lượt xem / tiếp cận</label><input id="tv" type="number"></div><div><label>Tin nhắn nhận</label><input id="tm" type="number"></div><button class="b" onclick="addT()">Ghi số liệu</button></div></div>
+<div class="card scroll"><h3>Báo cáo theo kênh</h3><table><tr><th>Kênh<th>Lượt xem<th>Tin nhắn<th>Đơn<th>Doanh thu<th>Tin nhắn → đơn</tr>${rows}</table></div>
+<div class="card scroll"><h3>Đơn gần đây</h3><table><tr><th>Ngày<th>Sản phẩm<th>SL<th>Kênh<th>Doanh thu<th></tr>${S.sales.slice(-15).reverse().map(s=>`<tr><td>${s.d}<td>${esc(s.n)}<td>${s.q}<td>${s.ch}<td>${f(s.rev)}<td><button class="x" onclick="delS(${s.id})" aria-label="Xóa">✕</button>`).join('')||'<tr><td colspan="6">Chưa có đơn nào.'}</table></div>`};
+function addSale(){const p=P($('sp').value);if(!p)return alert('Tạo sản phẩm trước.');const q=+$('sq').value||1,pr=+$('sc').value||sellP(p),c=calc(p);
+p.items.forEach(i=>{const m=M(i.m);if(m)m.stock=Math.max(0,m.stock-i.q*q)});
+S.sales.push({id:S.nid++,d:$('sd').value,n:p.name,q,ch:$('sh').value,rev:pr*q,cost:c.cost*q});render()}
+function delS(id){S.sales=S.sales.filter(s=>s.id!=id);render()}
+function addT(){S.traffic.push({ch:$('tc').value,v:+$('tv').value||0,m:+$('tm').value||0});render()}
+/* ---- Viết bài ---- */
+T.post=()=>`<h2>Viết bài chuẩn SEO · AEO · GEO</h2><div class="card"><div class="row"><div><label>Tên tiệm</label><input value="${esc(S.cfg.shop)}" onchange="S.cfg.shop=this.value"></div><div><label>Điện thoại / Zalo</label><input value="${esc(S.cfg.phone)}" onchange="S.cfg.phone=this.value"></div><div><label>Địa chỉ</label><input value="${esc(S.cfg.addr)}" onchange="S.cfg.addr=this.value"></div></div></div>
+<div class="card"><div class="row"><div><label>Sản phẩm</label><select id="gp">${pOpts()}</select></div><div><label>Nền tảng</label><select id="gl">${['Facebook','Instagram','Threads','TikTok'].map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Giọng văn</label><select id="gt"><option value="trendy">Trendy, bắt trend</option><option value="warm">Ấm áp, tặng quà</option><option value="sale">Khuyến mãi, chốt đơn</option></select></div></div>
+<div class="row" style="margin-top:10px"><button class="b" onclick="gen()">Tạo bài</button><button class="g" onclick="ld()">Tạo JSON-LD cho website (FAQ + LocalBusiness)</button><button class="g" onclick="cp('go')">Sao chép</button></div>
+<textarea id="go" style="margin-top:10px" placeholder="Bài viết sẽ hiện ở đây. Chỉnh sửa tự do rồi sao chép để đăng."></textarea>
+<p class="mu">Bài mẫu có sẵn: từ khóa địa phương (GEO), cặp hỏi–đáp ngắn để AI/Google trích dẫn (AEO), CTA và hashtag. Đăng bài và lấy số liệu phải thao tác trên từng nền tảng vì trang này không kết nối trực tiếp API mạng xã hội.</p></div>`;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function gen(){const p=P($('gp').value);if(!p)return;const pl=$('gl').value,tone=$('gt').value,n=p.name,pr=f(sellP(p)),c=S.cfg;
+const hook=pick({trendy:[`🎄 Noel này nhà bạn đã có ${n} chưa?`,`POV: về nhà thấy ${n} lung linh ✨`,`Góc Noel "xịn xò" chỉ cần ${n}`],warm:[`Món quà Giáng sinh ấm áp cho người thương: ${n} 💝`,`Một mùa Noel an lành bắt đầu từ ${n} 🌲`],sale:[`🔥 Chốt sớm ${n} – số lượng có hạn mùa Noel!`,`⏰ Đặt trước ${n} để kịp giao đêm 24!`]}[tone]);
+const tags='#hoatuoitayninh #hoagiangsinh #thongnoel #quatangnoel #noel2026 #tayninh';let t;
+if(pl=='Threads')t=`${hook}\n\n${n} – ${pr}. Tươi mới, gói tay, giao nội ô Tây Ninh.\nNhắn ${c.phone} để chọn mẫu 🌲\n\n#hoatuoitayninh #noel`;
+else if(pl=='TikTok')t=`🎬 KỊCH BẢN 15 GIÂY\n0–3s: ${hook} (cận cảnh ${n}, nhạc đang trend)\n3–10s: quay tay gói hoa / trang trí thông, chữ chạy giá ${pr}\n10–15s: "Giao tận nơi ở Tây Ninh – nhắn tiệm ngay!"\n\nCaption: ${n} ${pr} | Giao nhanh Tây Ninh 🎄 ${tags}`;
+else if(pl=='Instagram')t=`${hook}\n\n${n} · ${pr}\nNhận đặt theo ngân sách, có thiệp chúc kèm 💌\n📍 ${c.addr}\n\n${tags} #decornoel #hoanoel`;
+else t=`${hook}\n\n🌲 ${n} – giá từ ${pr}\n✔ Hoa, thông tươi nhập mới, gói tay theo yêu cầu\n✔ Giao nhanh nội ô ${c.addr}\n✔ Nhận làm theo ngân sách, kèm thiệp\n\n❓ Mua hoa Giáng sinh ở Tây Ninh ở đâu uy tín?\n👉 ${c.shop}, ${c.addr}. Nhắn hoặc gọi ${c.phone} để được tư vấn mẫu và báo giá nhanh.\n\n❓ Hoa tươi Noel giữ được bao lâu?\n👉 Thường 5–7 ngày nếu cắm nước sạch, tránh nắng gắt và gió điều hòa, thay nước 1–2 ngày/lần (tùy loại hoa).\n\n${tags}`;
+$('go').value=t}
+function ld(){const c=S.cfg,faq=[['Mua hoa Giáng sinh ở Tây Ninh ở đâu?',`${c.shop} tại ${c.addr}, liên hệ ${c.phone} để đặt hoa và thông Noel.`],['Có giao hoa Noel tận nơi không?',`Có, ${c.shop} giao nội ô ${c.addr}. Nên đặt trước để kịp ngày 24/12.`],['Hoa tươi Noel giữ được bao lâu?','Thường 5–7 ngày nếu cắm nước sạch và để nơi thoáng mát.']];
+$('go').value='<script type="application/ld+json">\n'+JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'Florist',name:c.shop,telephone:c.phone,address:{'@type':'PostalAddress',streetAddress:c.addr,addressRegion:'Tây Ninh',addressCountry:'VN'}},{'@type':'FAQPage',mainEntity:faq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))}]},null,2)+'\n<\/script>'}
+function cp(id){const t=$(id);t.select();try{document.execCommand('copy')}catch(e){}}
+/* ---- Trả lời khách ---- */
+const RT=[['Hỏi giá','Chào {ten} 🌸 {sp} bên mình giá {gia}, hoa/thông tươi nhập mới, gói tay theo yêu cầu. {ten} cho tiệm xin ngày giờ nhận và địa chỉ để báo phí giao nhé!'],['Hỏi giao hàng','Dạ tiệm giao nội ô {addr} trong ngày. Gần 24/12 đơn rất đông, {ten} đặt trước 1–2 ngày để tiệm xếp lịch giao đúng giờ ạ.'],['Chốt đơn','Tiệm xác nhận đơn: {sp} – {gia}. {ten} vui lòng gửi tên người nhận, số điện thoại, địa chỉ và lời chúc muốn gửi thiệp nhé. Cảm ơn {ten}! 🎄'],['Hỏi bảo quản','Dạ {ten} cắm hoa vào nước sạch, cắt chéo cuống, tránh nắng gắt và gió điều hòa, thay nước 1–2 ngày/lần. Hoa thường giữ được 5–7 ngày tùy loại ạ.'],['Chê giá / mặc cả','Dạ tiệm hiểu ạ. {ten} cho tiệm biết ngân sách, tiệm sẽ phối lại mẫu vừa túi tiền mà vẫn đẹp, thay vì giảm chất lượng hoa nhé 🌿'],['Sau khi giao','Tiệm xin phép hỏi: {ten} nhận {sp} có ưng không ạ? Nếu hài lòng, {ten} gắn thẻ {shop} khi đăng ảnh để tiệm tặng ưu đãi cho lần sau nhé 💚']];
+T.reply=()=>{const c=S.cfg,sp=P(S.rp||(S.prods[0]||{}).id)||{name:'sản phẩm',items:[]};
+return`<h2>Mẫu trả lời tin nhắn</h2><div class="card"><div class="row"><div><label>Tên khách</label><input value="${esc(S.rn||'bạn')}" onchange="S.rn=this.value;render()"></div><div><label>Sản phẩm</label><select onchange="S.rp=this.value;render()">${pOpts(sp.id)}</select></div></div></div>`+RT.map((r,i)=>{const t=r[1].replace(/{ten}/g,S.rn||'bạn').replace(/{sp}/g,sp.name).replace(/{gia}/g,sp.items?f(sellP(sp)):'').replace(/{addr}/g,c.addr).replace(/{shop}/g,c.shop);
+return`<div class="card"><h3>${r[0]}</h3><textarea id="r${i}" style="min-height:90px">${esc(t)}</textarea><div class="row" style="margin-top:8px"><button class="g" onclick="cp('r${i}')">Sao chép</button></div></div>`}).join('')};
+render();
+</script></body></html>
